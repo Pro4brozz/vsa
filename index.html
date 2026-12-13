@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AntvixShop • Инструкция по использованию</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --surface: #161922;
+      --surface-2: #1d212d;
+      --border: #262b38;
+      --text: #e6e9f0;
+      --muted: #8b92a5;
+      --accent: #34d399;
+      --blue: #60a5fa;
+      --yellow: #fbbf24;
+      --warn-bg: rgba(251, 191, 36, 0.08);
+      --warn-border: rgba(251, 191, 36, 0.35);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      padding: 20px 16px 48px;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0.2px;
+    }
+
+    .brand .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+      flex-shrink: 0;
+    }
+
+    .brand .shop {
+      color: var(--accent);
+    }
+
+    .brand .sep {
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:hover {
+      border-color: #3a4154;
+      background: #222736;
+    }
+
+    .btn-primary {
+      background: rgba(52, 211, 153, 0.14);
+      border-color: rgba(52, 211, 153, 0.4);
+      color: var(--accent);
+    }
+
+    .btn-primary:hover {
+      background: rgba(52, 211, 153, 0.22);
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .step-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step h2 {
+      font-size: 16px;
+      font-weight: 650;
+      margin-bottom: 6px;
+    }
+
+    .step p,
+    .step li {
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .step ul {
+      margin-top: 6px;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .step li::marker {
+      color: var(--muted);
+    }
+
+    .arrow-legend {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 13.5px;
+    }
+
+    .line-sample {
+      width: 28px;
+      height: 0;
+      flex-shrink: 0;
+    }
+
+    .line-1 {
+      border-top: 3px solid var(--accent);
+    }
+
+    .line-2 {
+      border-top: 3px solid var(--blue);
+    }
+
+    .line-3 {
+      border-top: 3px dashed var(--yellow);
+    }
+
+    .tag {
+      display: inline-block;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1px 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .safety-box {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 22px;
+    }
+
+    .safety-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--yellow);
+      margin-bottom: 10px;
+    }
+
+    .safety-box ul {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 14px;
+    }
+
+    .safety-box li::marker {
+      color: var(--yellow);
+    }
+
+    .disclaimer {
+      margin-top: 12px;
+      padding-top: 11px;
+      border-top: 1px solid rgba(251, 191, 36, 0.22);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #fde68a;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      align-items: center;
+    }
+
+    footer .brand-inline {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 520px) {
+      body {
+        padding: 14px 12px 36px;
+      }
+
+      .hero {
+        padding: 18px 16px;
+      }
+
+      .hero h1 {
+        font-size: 19px;
+      }
+
+      .step {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <span class="dot"></span>
+        <span class="shop">AntvixShop</span>
+        <span class="sep">•</span>
+        <span id="headerTitle">Инструкция</span>
+      </div>
+      <div class="header-actions">
+        <a
+          href="https://funpay.com/users/15527052/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary"
+          id="funpayBtn"
+        >FunPay • AntvixShop</a>
+        <button class="btn" id="langToggle" type="button">EN</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1 id="heroTitle">Как пользоваться анализатором позиций</h1>
+      <p id="heroSubtitle">
+        Пошаговая памятка для работы с доской в паре с игровой платформой — на компьютере или смартфоне.
+      </p>
+    </section>
+
+    <main class="steps">
+      <article class="step">
+        <div class="step-num">1</div>
+        <div>
+          <h2 id="s1Title">Откройте игровую доску и анализатор рядом</h2>
+          <p id="s1Desc">
+            В одной вкладке или на основном экране откройте игровую платформу (например, Chess.com или Lichess), а в другом окне или на экране телефона — анализатор <span class="tag">AntvixShop</span>.
+          </p>
+        </div>
+      </article>
+
+      <article class="step">
+        <div class="step-num">2</div>
+        <div>
+          <h2 id="s2Title">Настройте сторону и ориентацию доски</h2>
+          <p id="s2Desc">
+            Если вы играете за чёрных, нажмите <span class="tag">Перевернуть</span>, чтобы доска смотрела в ту же сторону, что и в вашей партии.
+          </p>
+        </div>
+      </article>
+
+      <article class="step">
+        <div class="step-num">3</div>
+        <div>
+          <h2 id="s3Title">Повторяйте ходы за свои фигуры и за соперника</h2>
+          <ul>
+            <li id="s3Li1">Сделали свой ход в партии — повторите его на доске анализатора (или сходите за свои фигуры так, как подсказывает выбранный вариант).</li>
+            <li id="s3Li2">Соперник сделал ход на платформе — передвиньте его фигуру точно так же на доске анализатора, чтобы обновить оценку и подсказки.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="step">
+        <div class="step-num">4</div>
+        <div>
+          <h2 id="s4Title">Выберите подходящий вариант из топ-3</h2>
+          <p id="s4Desc">Анализатор показывает сразу три варианта хода на доске и в боковой панели:</p>
+          <div class="arrow-legend">
+            <div class="legend-item">
+              <span class="line-sample line-1"></span>
+              <span id="leg1"><strong>Вариант 1 (зелёная)</strong> — максимально сильный ход по оценке движка.</span>
+            </div>
+            <div class="legend-item">
+              <span class="line-sample line-2"></span>
+              <span id="leg2"><strong>Вариант 2 (синяя)</strong> — надёжный и спокойный альтернативный ход.</span>
+            </div>
+            <div class="legend-item">
+              <span class="line-sample line-3"></span>
+              <span id="leg3"><strong>Вариант 3 (жёлтая пунктирная)</strong> — вариативный ход для более живой и разнообразной игры.</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="step">
+        <div class="step-num">5</div>
+        <div>
+          <h2 id="s5Title">Если сбилась позиция</h2>
+          <p id="s5Desc">
+            Используйте кнопки <span class="tag">Отменить</span> или <span class="tag">Начало</span>, либо откройте <span class="tag">Редактор</span> / вставьте актуальный <span class="tag">FEN</span>, чтобы быстро поправить расстановку и продолжить.
+          </p>
+        </div>
+      </article>
+    </main>
+
+    <section class="safety-box">
+      <div class="safety-header">
+        <span>⚠</span>
+        <span id="safetyTitle">Рекомендации по естественной игре</span>
+      </div>
+      <ul>
+        <li id="tip1"><strong>Соблюдайте разумный интервал:</strong> ходите с нормальной паузой — не делайте ходы слишком быстро (как бот за долю секунды) и не затягивайте время без причины на простых ходах.</li>
+        <li id="tip2"><strong>Не играйте всю партию только лучшими ходами:</strong> не нужно каждую позицию играть строго по 1-му варианту — чередуйте топ-1 со 2-м и 3-м ходами, чтобы игра выглядела живой и человеческой.</li>
+        <li id="tip3"><strong>Подбирайте глубину под формат:</strong> для рапида обычно хватает быстрой или средней глубины, чтобы подсказки появлялись вовремя.</li>
+      </ul>
+      <p class="disclaimer" id="disclaimerText">
+        Помните: риск бана мал, но он всегда есть. Используйте инструмент осознанно — ответственность за применение остаётся за пользователем.
+      </p>
+    </section>
+
+    <footer>
+      <div><span class="brand-inline">AntvixShop</span> • Chess Analyzer Guide</div>
+      <div>
+        <a href="https://funpay.com/users/15527052/" target="_blank" rel="noopener noreferrer" id="footerFunpayLink">
+          Магазин на FunPay (AntvixShop)
+        </a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const i18n = {
+      ru: {
+        docTitle: "AntvixShop • Инструкция по использованию",
+        headerTitle: "Инструкция",
+        funpayBtn: "FunPay • AntvixShop",
+        heroTitle: "Как пользоваться анализатором позиций",
+        heroSubtitle: "Пошаговая памятка для работы с доской в паре с игровой платформой — на компьютере или смартфоне.",
+        s1Title: "Откройте игровую доску и анализатор рядом",
+        s1Desc: 'В одной вкладке или на основном экране откройте игровую платформу (например, Chess.com или Lichess), а в другом окне или на экране телефона — анализатор <span class="tag">AntvixShop</span>.',
+        s2Title: "Настройте сторону и ориентацию доски",
+        s2Desc: 'Если вы играете за чёрных, нажмите <span class="tag">Перевернуть</span>, чтобы доска смотрела в ту же сторону, что и в вашей партии.',
+        s3Title: "Повторяйте ходы за свои фигуры и за соперника",
+        s3Li1: "Сделали свой ход в партии — повторите его на доске анализатора (или сходите за свои фигуры так, как подсказывает выбранный вариант).",
+        s3Li2: "Соперник сделал ход на платформе — передвиньте его фигуру точно так же на доске анализатора, чтобы обновить оценку и подсказки.",
+        s4Title: "Выберите подходящий вариант из топ-3",
+        s4Desc: "Анализатор показывает сразу три варианта хода на доске и в боковой панели:",
+        leg1: "<strong>Вариант 1 (зелёная)</strong> — максимально сильный ход по оценке движка.",
+        leg2: "<strong>Вариант 2 (синяя)</strong> — надёжный и спокойный альтернативный ход.",
+        leg3: "<strong>Вариант 3 (жёлтая пунктирная)</strong> — вариативный ход для более живой и разнообразной игры.",
+        s5Title: "Если сбилась позиция",
+        s5Desc: 'Используйте кнопки <span class="tag">Отменить</span> или <span class="tag">Начало</span>, либо откройте <span class="tag">Редактор</span> / вставьте актуальный <span class="tag">FEN</span>, чтобы быстро поправить расстановку и продолжить.',
+        safetyTitle: "Рекомендации по естественной игре",
+        tip1: "<strong>Соблюдайте разумный интервал:</strong> ходите с нормальной паузой — не делайте ходы слишком быстро (как бот за долю секунды) и не затягивайте время без причины на простых ходах.",
+        tip2: "<strong>Не играйте всю партию только лучшими ходами:</strong> не нужно каждую позицию играть строго по 1-му варианту — чередуйте топ-1 со 2-м и 3-м ходами, чтобы игра выглядела живой и человеческой.",
+        tip3: "<strong>Подбирайте глубину под формат:</strong> для рапида обычно хватает быстрой или средней глубины, чтобы подсказки появлялись вовремя.",
+        disclaimer: "Помните: риск бана мал, но он всегда есть. Используйте инструмент осознанно — ответственность за применение остаётся за пользователем.",
+        footerFunpay: "Магазин на FunPay (AntvixShop)",
+        toggleLabel: "EN"
+      },
+      en: {
+        docTitle: "AntvixShop • How to Use Guide",
+        headerTitle: "Guide",
+        funpayBtn: "FunPay • AntvixShop",
+        heroTitle: "How to Use the Position Analyzer",
+        heroSubtitle: "A quick step-by-step guide for using the board alongside a chess platform on desktop or mobile.",
+        s1Title: "Open the chess board and analyzer side by side",
+        s1Desc: 'Open your chess platform (such as Chess.com or Lichess) in one tab or main screen, and open the <span class="tag">AntvixShop</span> analyzer in another window or on your phone.',
+        s2Title: "Set your side and board orientation",
+        s2Desc: 'If you are playing Black, click <span class="tag">Flip</span> so the board faces the same direction as your game.',
+        s3Title: "Repeat moves for both your pieces and your opponent",
+        s3Li1: "Make your move in the game, then repeat it on the analyzer board (or play your pieces according to your chosen suggestion).",
+        s3Li2: "When your opponent moves on the platform, move their piece the same way on the analyzer board to refresh the evaluation and suggestions.",
+        s4Title: "Pick one of the top-3 suggestions",
+        s4Desc: "The analyzer shows three move options right on the board and in the side panel:",
+        leg1: "<strong>Option 1 (green)</strong> — strongest move according to engine evaluation.",
+        leg2: "<strong>Option 2 (blue)</strong> — solid, reliable alternative move.",
+        leg3: "<strong>Option 3 (yellow dashed)</strong> — flexible move for more natural variety.",
+        s5Title: "If the position gets out of sync",
+        s5Desc: 'Use <span class="tag">Undo</span> or <span class="tag">Start</span>, or open <span class="tag">Editor</span> / paste the current <span class="tag">FEN</span> to restore the position and keep going.',
+        safetyTitle: "Tips for Natural Play",
+        tip1: "<strong>Keep a sensible interval:</strong> make moves at a natural pace — do not move too fast like a bot in a split second, and do not stall needlessly on simple moves.",
+        tip2: "<strong>Do not play the whole game with only the best moves:</strong> avoid picking Option 1 on every single move — mix top-1 with Options 2 and 3 to keep play natural.",
+        tip3: "<strong>Match depth to time control:</strong> fast or medium depth is usually enough for rapid games so suggestions stay responsive.",
+        disclaimer: "Remember: the ban risk is low, but it is always present. Use the tool responsibly — usage remains at the user's own responsibility.",
+        footerFunpay: "Store on FunPay (AntvixShop)",
+        toggleLabel: "RU"
+      }
+    };
+
+    let currentLang = "ru";
+    const toggleBtn = document.getElementById("langToggle");
+
+    function applyLang(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      const t = i18n[lang];
+      document.title = t.docTitle;
+      document.getElementById("headerTitle").textContent = t.headerTitle;
+      document.getElementById("funpayBtn").textContent = t.funpayBtn;
+      document.getElementById("heroTitle").textContent = t.heroTitle;
+      document.getElementById("heroSubtitle").textContent = t.heroSubtitle;
+      document.getElementById("s1Title").textContent = t.s1Title;
+      document.getElementById("s1Desc").innerHTML = t.s1Desc;
+      document.getElementById("s2Title").textContent = t.s2Title;
+      document.getElementById("s2Desc").innerHTML = t.s2Desc;
+      document.getElementById("s3Title").textContent = t.s3Title;
+      document.getElementById("s3Li1").textContent = t.s3Li1;
+      document.getElementById("s3Li2").textContent = t.s3Li2;
+      document.getElementById("s4Title").textContent = t.s4Title;
+      document.getElementById("s4Desc").textContent = t.s4Desc;
+      document.getElementById("leg1").innerHTML = t.leg1;
+      document.getElementById("leg2").innerHTML = t.leg2;
+      document.getElementById("leg3").innerHTML = t.leg3;
+      document.getElementById("s5Title").textContent = t.s5Title;
+      document.getElementById("s5Desc").innerHTML = t.s5Desc;
+      document.getElementById("safetyTitle").textContent = t.safetyTitle;
+      document.getElementById("tip1").innerHTML = t.tip1;
+      document.getElementById("tip2").innerHTML = t.tip2;
+      document.getElementById("tip3").innerHTML = t.tip3;
+      document.getElementById("disclaimerText").textContent = t.disclaimer;
+      document.getElementById("footerFunpayLink").textContent = t.footerFunpay;
+      toggleBtn.textContent = t.toggleLabel;
+    }
+
+    toggleBtn.addEventListener("click", () => {
+      applyLang(currentLang === "ru" ? "en" : "ru");
+    });
+  </script>
+</body>
+</html>
